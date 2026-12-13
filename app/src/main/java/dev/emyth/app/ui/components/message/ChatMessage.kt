@@ -551,9 +551,9 @@ private fun MessagePartsBlock(
                                             bubbleSegments.fastForEachIndexed { segIndex, segment ->
                                                 key(segIndex) {
                                                     BubbleSurface(
-                                                        cornerRadius = displaySettings.bubbleCornerRadius.dp,
+                                                        cornerRadius = 24.dp,
                                                         color = displaySettings.userBubbleColor?.let { it.toComposeColor() } ?: MaterialTheme.colorScheme.secondaryContainer,
-                                                        bubbleAlpha = bubbleAlpha,
+                                                        bubbleAlpha = 0.4f,
                                                         cornerStyle = displaySettings.bubbleCornerStyle,
                                                         isUser = true,
                                                         onClick = { onUserMessageClick?.invoke() },
@@ -573,9 +573,9 @@ private fun MessagePartsBlock(
                                         }
                                     } else {
                                         BubbleSurface(
-                                            cornerRadius = displaySettings.bubbleCornerRadius.dp,
+                                            cornerRadius = 24.dp,
                                             color = displaySettings.userBubbleColor?.let { it.toComposeColor() } ?: MaterialTheme.colorScheme.secondaryContainer,
-                                            bubbleAlpha = bubbleAlpha,
+                                            bubbleAlpha = 0.4f, 
                                             cornerStyle = displaySettings.bubbleCornerStyle,
                                             isUser = true,
                                             onClick = { onUserMessageClick?.invoke() },
