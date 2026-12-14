@@ -151,7 +151,8 @@ import dev.emyth.app.utils.splitIntoBubbleSegments
 import dev.emyth.app.utils.urlDecode
 import java.util.Locale
 import kotlin.time.Duration.Companion.milliseconds
- 
+import androidx.compose.foundation.BorderStroke 
+
 internal data class LiveBubbleBlurContext(
     val imageBitmap: ImageBitmap? = null,
     val backgroundOriginInWindow: Offset = Offset.Unspecified,
@@ -550,7 +551,7 @@ private fun MessagePartsBlock(
                                         ) {
                                             bubbleSegments.fastForEachIndexed { segIndex, segment ->
                                                 key(segIndex) {
-                                                    BubbleSurface(
+                                                    BubbleSurface(border = BorderStroke(1.dp, Color.White.copy(alpha = 0.4f)),
                                                         cornerRadius = 24.dp,
                                                         color = displaySettings.userBubbleColor?.let { it.toComposeColor() } ?: MaterialTheme.colorScheme.secondaryContainer,
                                                         bubbleAlpha = 0.4f,
@@ -572,7 +573,7 @@ private fun MessagePartsBlock(
                                             }
                                         }
                                     } else {
-                                        BubbleSurface(
+                                        BubbleSurface(border = BorderStroke(1.dp, Color.White.copy(alpha = 0.4f)),
                                             cornerRadius = 24.dp,
                                             color = displaySettings.userBubbleColor?.let { it.toComposeColor() } ?: MaterialTheme.colorScheme.secondaryContainer,
                                             bubbleAlpha = 0.4f, 
